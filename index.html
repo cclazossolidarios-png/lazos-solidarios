@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lazos Solidarios</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --gold: #C9A84C;
+  --gold-light: #EDD98A;
+  --gold-dark: #8A6B28;
+  --ink: #0F0C07;
+  --ink-soft: #1E1A12;
+  --warm-surface: #1A1510;
+  --warm-mid: #2A2118;
+  --cream: #F4EED8;
+  --cream-dim: rgba(244,238,216,0.6);
+  --muted: rgba(244,238,216,0.38);
+  --blue-accent: #3B82A0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--ink);
+  color: var(--cream);
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 6%;
+  border-bottom: 1px solid rgba(201,168,76,0.12);
+  background: rgba(15,12,7,0.85);
+  backdrop-filter: blur(16px);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.logo-mark {
+  width: 36px;
+  height: 36px;
+  background: var(--gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.menu {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+}
+
+.menu a {
+  text-decoration: none;
+  color: var(--cream-dim);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: color 0.3s;
+}
+
+.menu a:hover { color: var(--gold); }
+
+.nav-cta {
+  padding: 9px 22px;
+  border: 1px solid var(--gold);
+  border-radius: 40px;
+  color: var(--gold) !important;
+  font-weight: 500 !important;
+  transition: background 0.3s, color 0.3s !important;
+}
+.nav-cta:hover {
+  background: var(--gold) !important;
+  color: var(--ink) !important;
+}
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 120px 6% 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 50%, rgba(201,168,76,0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 70% at 80% 30%, rgba(59,130,160,0.05) 0%, transparent 50%),
+    url('https://images.unsplash.com/photo-1573497620053-ea5300f94f21?w=1600&q=80') center/cover no-repeat;
+  filter: brightness(0.18) saturate(0.5);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 700px;
+}
+
+.hero-eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hero-eyebrow::before {
+  content: '';
+  display: block;
+  width: 32px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(44px, 7vw, 80px);
+  font-weight: 700;
+  line-height: 1.08;
+  color: var(--cream);
+  margin-bottom: 28px;
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.hero p {
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--cream-dim);
+  max-width: 520px;
+  margin-bottom: 48px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 14px 32px;
+  border-radius: 40px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: transform 0.25s, box-shadow 0.25s, background 0.25s;
+  border: none;
+  letter-spacing: 0.02em;
+}
+
+.btn-primary {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(201,168,76,0.35);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--cream);
+  border: 1px solid rgba(244,238,216,0.25);
+}
+
+.btn-ghost:hover {
+  border-color: var(--cream);
+  transform: translateY(-2px);
+}
+
+.hero-stat-row {
+  position: absolute;
+  bottom: 60px;
+  right: 6%;
+  display: flex;
+  gap: 48px;
+  z-index: 1;
+}
+
+.hero-stat {
+  text-align: right;
+}
+
+.hero-stat-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.hero-stat-label {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+/* ── SHARED SECTION ── */
+section { padding: 100px 6%; }
+
+.section-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(30px, 4vw, 46px);
+  font-weight: 700;
+  color: var(--cream);
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.section-subtitle {
+  font-size: 16px;
+  color: var(--cream-dim);
+  max-width: 540px;
+  line-height: 1.7;
+  margin-bottom: 64px;
+}
+
+.divider {
+  width: 40px;
+  height: 2px;
+  background: var(--gold);
+  margin: 20px 0 32px;
+}
+
+/* ── MISSION ── */
+#nosotros {
+  background: var(--warm-surface);
+  border-top: 1px solid rgba(201,168,76,0.1);
+  border-bottom: 1px solid rgba(201,168,76,0.1);
+}
+
+.mission-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2px;
+  border: 1px solid rgba(201,168,76,0.1);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.mission-card {
+  background: var(--warm-mid);
+  padding: 44px 36px;
+  transition: background 0.3s;
+}
+
+.mission-card:hover { background: #312618; }
+
+.mission-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  border: 1px solid rgba(201,168,76,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  margin-bottom: 24px;
+}
+
+.mission-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  color: var(--cream);
+  margin-bottom: 12px;
+}
+
+.mission-card p {
+  font-size: 15px;
+  color: var(--cream-dim);
+  line-height: 1.65;
+}
+
+/* ── CÓMO FUNCIONA ── */
+#funciona { background: var(--ink); }
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0;
+  position: relative;
+}
+
+.steps::after {
+  content: '';
+  position: absolute;
+  top: 32px;
+  left: 5%;
+  right: 5%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201,168,76,0.3), transparent);
+  pointer-events: none;
+}
+
+.step {
+  padding: 0 24px;
+  position: relative;
+  text-align: center;
+}
+
+.step-number {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 1px solid rgba(201,168,76,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 28px;
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--gold);
+  background: var(--ink-soft);
+  position: relative;
+  z-index: 1;
+}
+
+.step h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--cream);
+  margin-bottom: 10px;
+}
+
+.step p {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* ── PANEL ABEJITAS ── */
+#panel {
+  background: var(--warm-surface);
+  border-top: 1px solid rgba(201,168,76,0.1);
+}
+
+.panel-intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.panel-tree {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tree-row {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.tree-node {
+  background: var(--warm-mid);
+  border: 1px solid rgba(201,168,76,0.15);
+  border-radius: 12px;
+  padding: 12px 20px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--cream-dim);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: border-color 0.3s, color 0.3s;
+}
+
+.tree-node:hover {
+  border-color: rgba(201,168,76,0.5);
+  color: var(--cream);
+}
+
+.tree-node.featured {
+  background: rgba(201,168,76,0.12);
+  border-color: rgba(201,168,76,0.5);
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.tree-connector {
+  width: 1px;
+  height: 24px;
+  background: rgba(201,168,76,0.25);
+  margin: 0 auto;
+}
+
+.levels-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-top: 8px;
+}
+
+.level-item {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.level-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(201,168,76,0.1);
+  border: 1px solid rgba(201,168,76,0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.level-info h4 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--cream);
+  margin-bottom: 4px;
+}
+
+.level-info p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* ── CONTACTO ── */
+#contacto { background: var(--ink); }
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.contact-item {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.contact-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  border: 1px solid rgba(201,168,76,0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.contact-item h4 {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.contact-item p {
+  font-size: 15px;
+  color: var(--cream);
+}
+
+.contact-form {
+  background: var(--warm-surface);
+  border: 1px solid rgba(201,168,76,0.12);
+  border-radius: 20px;
+  padding: 40px;
+}
+
+.contact-form h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  color: var(--cream);
+  margin-bottom: 28px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  background: var(--warm-mid);
+  border: 1px solid rgba(244,238,216,0.1);
+  border-radius: 10px;
+  padding: 13px 16px;
+  color: var(--cream);
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: rgba(201,168,76,0.5);
+}
+
+.form-group textarea {
+  height: 100px;
+  resize: none;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--ink-soft);
+  border-top: 1px solid rgba(201,168,76,0.1);
+  padding: 48px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.footer-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.footer-tagline {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.footer-links {
+  display: flex;
+  gap: 28px;
+}
+
+.footer-links a {
+  font-size: 13px;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer-links a:hover { color: var(--gold); }
+
+.footer-copy {
+  font-size: 12px;
+  color: var(--muted);
+  text-align: right;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  nav { padding: 16px 5%; }
+  .menu { display: none; }
+
+  .hero { padding: 100px 5% 60px; }
+  .hero-stat-row { display: none; }
+
+  section { padding: 72px 5%; }
+
+  .panel-intro,
+  .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+
+  .steps::after { display: none; }
+  .steps { gap: 40px; }
+
+  footer { flex-direction: column; text-align: center; }
+  .footer-copy { text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="#inicio" class="logo">
+    <div class="logo-mark">🐝</div>
+    Lazos Solidarios
+  </a>
+  <div class="menu">
+    <a href="#nosotros">Nosotros</a>
+    <a href="#funciona">Cómo funciona</a>
+    <a href="#panel">Panel</a>
+    <a href="#contacto" class="nav-cta">Contacto</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Comunidad Digital Solidaria</p>
+    <h1>Unir <em>corazones</em><br>para cambiar<br>vidas.</h1>
+    <p>Una red humana construida sobre empatía, colaboración y crecimiento colectivo. Cada lazo que tejemos juntos transforma la realidad de nuestra comunidad.</p>
+    <div class="hero-actions">
+      <a href="#funciona" class="btn btn-primary">Únete ahora</a>
+      <a href="#nosotros" class="btn btn-ghost">Conoce más</a>
+    </div>
+  </div>
+  <div class="hero-stat-row">
+    <div class="hero-stat">
+      <div class="hero-stat-number">4</div>
+      <div class="hero-stat-label">Niveles de evolución</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-number">∞</div>
+      <div class="hero-stat-label">Lazos posibles</div>
+    </div>
+  </div>
+</section>
+
+<!-- MISIÓN -->
+<section id="nosotros">
+  <p class="section-eyebrow">Nuestra misión</p>
+  <h2 class="section-title">Valores que nos mueven</h2>
+  <div class="divider"></div>
+  <p class="section-subtitle">Creemos que el cambio social nace de las conexiones humanas auténticas. Estos son los pilares que guían cada decisión dentro de Lazos Solidarios.</p>
+
+  <div class="mission-grid">
+    <div class="mission-card">
+      <div class="mission-icon">🌍</div>
+      <h3>Comunidad</h3>
+      <p>Una red humana basada en el apoyo mutuo, la empatía y la participación activa de cada miembro.</p>
+    </div>
+    <div class="mission-card">
+      <div class="mission-icon">🤝</div>
+      <h3>Solidaridad</h3>
+      <p>Conectamos personas con valores positivos para generar impacto social real y duradero en nuestro entorno.</p>
+    </div>
+    <div class="mission-card">
+      <div class="mission-icon">🚀</div>
+      <h3>Crecimiento</h3>
+      <p>Fomentamos el desarrollo personal y comunitario de cada integrante, impulsando su evolución dentro de la red.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CÓMO FUNCIONA -->
+<section id="funciona">
+  <p class="section-eyebrow">El proceso</p>
+  <h2 class="section-title">Cómo funciona</h2>
+  <div class="divider"></div>
+  <p class="section-subtitle">Cuatro pasos sencillos para comenzar tu camino dentro de la comunidad y avanzar hacia nuevos niveles.</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-number">1</div>
+      <h3>Registro</h3>
+      <p>Crea tu cuenta y obtén tu código único de miembro.</p>
+    </div>
+    <div class="step">
+      <div class="step-number">2</div>
+      <h3>Carnet Digital</h3>
+      <p>Genera automáticamente tu identificación dentro de la comunidad.</p>
+    </div>
+    <div class="step">
+      <div class="step-number">3</div>
+      <h3>Participación</h3>
+      <p>Completa actividades y conecta con otros miembros activos.</p>
+    </div>
+    <div class="step">
+      <div class="step-number">4</div>
+      <h3>Evolución</h3>
+      <p>Avanza de nivel dentro del Panel Abejitas según tu implicación.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PANEL ABEJITAS -->
+<section id="panel">
+  <p class="section-eyebrow">Estructura interna</p>
+  <h2 class="section-title">Panel Abejitas</h2>
+  <div class="divider"></div>
+
+  <div class="panel-intro">
+    <div class="panel-tree">
+      <div class="tree-row">
+        <div class="tree-node featured">👑 Reina Solidaria</div>
+      </div>
+      <div class="tree-connector"></div>
+      <div class="tree-row">
+        <div class="tree-node">🏆 Embajador</div>
+        <div class="tree-node">🌟 Impulsor</div>
+      </div>
+      <div class="tree-connector"></div>
+      <div class="tree-row">
+        <div class="tree-node">🤝 Conector</div>
+        <div class="tree-node">🤝 Conector</div>
+        <div class="tree-node">🤝 Conector</div>
+      </div>
+      <div class="tree-connector"></div>
+      <div class="tree-row">
+        <div class="tree-node">🐝 Abejita</div>
+        <div class="tree-node">🐝 Abejita</div>
+        <div class="tree-node">🐝 Abejita</div>
+      </div>
+    </div>
+
+    <div class="levels-list">
+      <div class="level-item">
+        <div class="level-badge">👑</div>
+        <div class="level-info">
+          <h4>Reina Solidaria</h4>
+          <p>El nivel más alto. Lidera la comunidad y guía el crecimiento colectivo.</p>
+        </div>
+      </div>
+      <div class="level-item">
+        <div class="level-badge">🏆</div>
+        <div class="level-info">
+          <h4>Embajador / Impulsor</h4>
+          <p>Representan la comunidad y catalizan la participación de nuevos miembros.</p>
+        </div>
+      </div>
+      <div class="level-item">
+        <div class="level-badge">🤝</div>
+        <div class="level-info">
+          <h4>Conector</h4>
+          <p>Vinculan a las abejitas entre sí, generando lazos y relaciones sólidas.</p>
+        </div>
+      </div>
+      <div class="level-item">
+        <div class="level-badge">🐝</div>
+        <div class="level-info">
+          <h4>Abejita</h4>
+          <p>El punto de entrada. Desde aquí comienza toda la evolución dentro de la red.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <p class="section-eyebrow">Escríbenos</p>
+  <h2 class="section-title">¿Hablamos?</h2>
+  <div class="divider"></div>
+
+  <div class="contact-grid">
+    <div>
+      <p style="font-size: 16px; color: var(--cream-dim); line-height: 1.8; margin-bottom: 40px;">
+        Estamos siempre disponibles para resolver tus dudas, acompañarte en tu proceso de registro o simplemente escucharte. La comunidad tiene las puertas abiertas.
+      </p>
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-icon">📧</div>
+          <div>
+            <h4>Correo electrónico</h4>
+            <p>cclazossolidarios@gmail.com</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📱</div>
+          <div>
+            <h4>Teléfono</h4>
+            <p>667 884 578</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">💙</div>
+          <div>
+            <h4>Comunidad</h4>
+            <p>Siempre disponibles para ayudarte.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <h3>Envíanos un mensaje</h3>
+      <div class="form-group">
+        <label>Tu nombre</label>
+        <input type="text" placeholder="María García">
+      </div>
+      <div class="form-group">
+        <label>Correo electrónico</label>
+        <input type="email" placeholder="maria@ejemplo.com">
+      </div>
+      <div class="form-group">
+        <label>Mensaje</label>
+        <textarea placeholder="Cuéntanos cómo podemos ayudarte..."></textarea>
+      </div>
+      <button class="btn btn-primary" style="width: 100%; border-radius: 12px;">Enviar mensaje</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-brand">🐝 Lazos Solidarios</div>
+    <div class="footer-tagline">Unir corazones para cambiar vidas.</div>
+  </div>
+  <div class="footer-links">
+    <a href="#inicio">Inicio</a>
+    <a href="#nosotros">Nosotros</a>
+    <a href="#funciona">Cómo funciona</a>
+    <a href="#panel">Panel</a>
+  </div>
+  <div class="footer-copy">
+    © 2026 Lazos Solidarios<br>
+    Todos los derechos reservados.
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(link.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+</script>
+</body>
+</html>
